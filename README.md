@@ -33,6 +33,7 @@ path inside the VM.
 | `backplane-vm console [run.X]` | root shell on the VM's debug console, also while ssh is not up (leave with Ctrl-]) |
 | `backplane-vm gui` | open the desktop client again |
 | `backplane-vm gui kicad` | another GUI program from the VM (e.g. `kicad`, `pcbnew`) |
+| `backplane-vm mount [--rw] [--path P] [DIR]` | read-only unless `--rw`; Ctrl-C unmounts. **VM running:** its file system via sshfs as `agent` (`P`, default `/`; hub state under `var/lib/backplane`; default DIR `$XDG_RUNTIME_DIR/backplane-vm-vm`). **No VM:** the hub image via fuse2fs, under the VM's lock (default DIR `$XDG_RUNTIME_DIR/backplane-vm-hub`) |
 | `BACKPLANE_VM_PORT=N` | host port for the web UI (default 3800, else a free one) |
 | `BACKPLANE_VM_GUI=0` | don't open the desktop client on start |
 | `BACKPLANE_VM_AUDIO=0` | no sound card (and so no microphone) in the VM for this run |

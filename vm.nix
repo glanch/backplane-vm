@@ -494,6 +494,8 @@ let
       socat
       openssh
       waypipe
+      e2fsprogs.fuse2fs
+      sshfs
     ];
     text = ''
       # Usage: ${name} [command...]       boot a VM for $AGENT_VM_WORKSPACE (default: $PWD)
@@ -502,6 +504,10 @@ let
       #                                   (no ssh needed; leave with Ctrl-])
       #        ${name} gui [command...]   the desktop client (default) or another
       #                                   GUI program from the VM, via waypipe
+      #        ${name} mount [--rw] [--path P] [DIR]
+      #                                   read-only by default; Ctrl-C unmounts.
+      #                                   VM running: its file system (P, default /)
+      #                                   via sshfs. Else: the hub image via fuse2fs.
       #   Without a command: waits for the hub, prints a pairing link for
       #   http://127.0.0.1:<port>/ and opens a shell; exiting it stops the VM.
       #   BACKPLANE_VM_PORT: host port for the web UI (default ${toString defaultHostPort},
@@ -576,6 +582,69 @@ let
           echo "${name}: $sock (leave with Ctrl-]; press Enter for a prompt)" >&2
           exec socat -,raw,echo=0,escape=0x1d "UNIX-CONNECT:$sock"
           ;;
+        mount)
+          shift
+          opts=ro
+          remote=""
+          while [ $# -gt 0 ]; do
+            case "$1" in
+              --rw) opts=rw; shift ;;
+              --path) remote=''${2:?--path needs a directory in the VM}; shift 2 ;;
+              -*) echo "${name}: mount [--rw] [--path DIR_IN_VM] [MOUNTPOINT]" >&2; exit 2 ;;
+              *) break ;;
+            esac
+          done
+          ws=$(realpath "''${AGENT_VM_WORKSPACE:-$PWD}")
+          if d=$(find_run "$ws"); then
+            # A VM runs: its file system over its ssh connection (sftp, as
+            # agent). Live and safe, since only the guest kernel writes; but
+            # the hub may have its files open, so write with care.
+            remote=''${remote:-/}
+            dir=''${1:-''${XDG_RUNTIME_DIR:-/tmp}/${name}-vm}
+            how="sshfs agent@VM:$remote"
+          else
+            if [ -n "$remote" ]; then
+              echo "${name}: no VM runs for $ws: only the hub image can be mounted (no --path)" >&2
+              exit 1
+            fi
+            img="$ws/${stateDirName}/hub.img"
+            if [ ! -f "$img" ]; then
+              echo "${name}: no VM runs for $ws, and there is no hub image at $img" >&2
+              exit 1
+            fi
+            dir=''${1:-''${XDG_RUNTIME_DIR:-/tmp}/${name}-hub}
+            how="fuse2fs $img"
+          fi
+          mkdir -p "$dir"
+          if mountpoint -q "$dir"; then
+            echo "${name}: $dir is already a mount point (stale? fusermount3 -u $dir)" >&2
+            exit 1
+          fi
+          echo "${name}: $how on $dir ($opts); Ctrl-C unmounts" >&2
+          status=0
+          if [ -n "''${d:-}" ]; then
+            # The VM's end ends this too (keepalives), instead of a hanging mount
+            sshfs "agent@127.0.0.1:$remote" "$dir" -f \
+              -p "$(cat "$d/port")" \
+              -o "$opts,IdentityFile=$d/ssh_key,IdentitiesOnly=yes" \
+              -o StrictHostKeyChecking=no,UserKnownHostsFile=/dev/null,LogLevel=ERROR \
+              -o ServerAliveInterval=5,ServerAliveCountMax=3 || status=$?
+          else
+            if [ "$opts" = rw ]; then
+              echo "${name}: fuse2fs writes without the journal: unmount with Ctrl-C, don't kill it" >&2
+            fi
+            # Under the VM's lock: no VM can boot on the image while it is
+            # mounted here (two ext4 drivers on one image would corrupt it).
+            # fuse2fs in the foreground holds the lock until it unmounts.
+            flock -n -E 75 "$ws/${stateDirName}/lock" \
+              fuse2fs "$img" "$dir" -f -o "$opts" || status=$?
+            if [ "$status" = 75 ]; then
+              echo "${name}: the image is in use: a VM for $ws is starting, or it is mounted already" >&2
+            fi
+          fi
+          rmdir "$dir" 2>/dev/null || true
+          exit "$status"
+          ;;
       esac
 
       workspace=$(realpath "''${AGENT_VM_WORKSPACE:-$PWD}")
@@ -636,7 +705,7 @@ let
         kill "$gui_pid" 2>/dev/null || true
       fi
       if [ "$status" = 75 ]; then
-        echo "${name}: a VM for $workspace is already running (${name} list)" >&2
+        echo "${name}: the hub image of $workspace is in use: a VM runs (${name} list), or ${name} mount has it" >&2
       fi
       exit "$status"
     '';
