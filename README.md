@@ -1,0 +1,122 @@
+# backplane-vm
+
+Runs [Backplane](https://github.com/BackplaneWorks/Backplane) inside an
+ephemeral NixOS microVM built with glanch-ng's `agent-sandbox-kit`
+(`mkAgentMicroVM`): the hub, every agent it starts, the desktop client and
+KiCad. The client's windows appear on the host's Wayland desktop through
+waypipe over the VM's ssh connection.
+
+Backplane runs agents with full access by default (`bypassPermissions`,
+`--dangerously-bypass-approvals-and-sandbox`), and its docs say pairing "does
+not provide OS isolation". Here the VM is that isolation.
+
+## Use
+
+```sh
+cd ~/hardware                    # the workspace: your projects, plus the hub's state
+nix run /path/to/backplane-vm    # or: nix develop /path/to/backplane-vm, then backplane-vm
+```
+
+1. The VM boots and the hub starts.
+2. If the launcher runs in a Wayland session, the desktop client starts in the VM once ssh is up and opens as a window on the host. It connects with the hub's token, so it needs no pairing.
+3. The launcher also prints a one-time pairing link for the web UI in the host's browser, valid for 10 minutes. The web UI covers threads and chat, but has no CAD viewers.
+4. A shell in the VM opens. Exiting it shuts the VM down.
+
+In the client, add projects from the workspace. They have the same absolute
+path inside the VM.
+
+| | |
+|---|---|
+| `backplane-vm` | boot a VM for `$PWD` (or `$AGENT_VM_WORKSPACE`) |
+| `backplane-vm list` | show running VMs |
+| `backplane-vm attach [run.X]` | another shell in a running VM |
+| `backplane-vm console [run.X]` | root shell on the VM's debug console, also while ssh is not up (leave with Ctrl-]) |
+| `backplane-vm gui` | open the desktop client again |
+| `backplane-vm gui kicad` | another GUI program from the VM (e.g. `kicad`, `pcbnew`) |
+| `BACKPLANE_VM_PORT=N` | host port for the web UI (default 3800, else a free one) |
+| `BACKPLANE_VM_GUI=0` | don't open the desktop client on start |
+| `<workspace>/.backplane-vm/gui.log` | log of the client started with the VM (host) |
+| `journalctl -u backplane-hub` | hub log (in the VM) |
+
+Claude uses the host's `~/.claude`, which the kit shares in. Log in on the
+host, or once inside the VM with `claude`.
+
+## How the GUI works
+
+1. `backplane-vm gui` (and the launcher, once ssh is up) runs `waypipe ssh` into the VM. waypipe starts `waypipe server` in the VM and forwards its Wayland socket to your compositor through the ssh connection.
+2. In the VM, `with-x11` starts `xwayland-satellite` on a free X display. GPUI's client is X11-only; xwayland-satellite turns its X windows into ordinary Wayland windows, so any compositor shows them.
+3. The client draws with Vulkan on the CPU (Mesa lavapipe): the VM has no GPU. Backplane tests the client on lavapipe too, but the 3D view is slower.
+
+The first attempt used qemu's `virtio-gpu-rutabaga` with cross-domain, the qemu
+counterpart of microvm.nix's crosvm graphics. rutabaga_gfx 0.1.6's FFI aborted
+qemu (null pointer passed to `slice::from_raw_parts`) as soon as the guest's
+Wayland proxy connected. waypipe needs no device in qemu.
+
+**Security cost.** Through waypipe, programs in the VM are Wayland clients of
+your compositor. They can open windows, which could mimic host dialogs, and they
+get the clipboard when one of their windows is focused. waypipe on the host
+parses what the VM sends. Without the GUI (`BACKPLANE_VM_GUI=0`, or
+`graphics = false`), none of that applies.
+
+## What is isolated, and what is not
+
+From the kit:
+
+- qemu/KVM, started without root on the host.
+- The agent user has no sudo, no `wheel`, and is not a trusted nix user.
+- The VM has its own nix-daemon, and the root filesystem and store overlay are thrown away on exit.
+- nftables blocks the host (`10.0.2.2`) and private/LAN ranges.
+
+This repo adds:
+
+- **Hub as a service.** `backplane-hub` runs as the agent user, with `--no-tailscale`, `BACKPLANE_NO_UPDATE=1` and `BACKPLANE_NO_SCOPE=1`. It is built from source in `pkgs/backplane/`.
+- **Hub state persists.** It lives in `<workspace>/.backplane-vm/hub.img`, an ext4 image of 20 GiB that is created sparse. A tmpfs mounted over that directory in the guest keeps it out of agents' reach. A lock lets only one VM per workspace run at a time.
+- **Two port forwards** to the host's loopback: ssh and the hub, the hub defaulting to `127.0.0.1:3800`.
+
+What the VM can still reach or do:
+
+- **Writable from inside:** the workspace and `~/.claude`.
+- **Network:** the VM can reach the whole internet. The kit's domain allowlist covers only its sandboxed `claude`/`bash`, not the hub's agents. Limiting this is the next step: send all of the guest's egress through an allowlist proxy.
+- **Secrets:** the vault, paired devices and the hub token live in `hub.img`. Agents run as the same user as the hub, so they can read them, just as they could on the host.
+
+## What works and what doesn't
+
+- **Expected to work:** board, schematic, 3D and mech viewers in the desktop client, `kicad-cli` exports, ERC/DRC, git, threads, bots, and the web UI.
+- **Editing through KiCad's IPC and the embedded KiCad editor need [Backplane's KiCad fork](https://github.com/BackplaneWorks/Backplane_KiCad).** It isn't packaged here; the stock `kicad-small` is used. Backplane's own "Install KiCad" in Settings might work thanks to nix-ld, but that is untested.
+- **Not built:** the Browser tab, because the client is built without CEF, and dictation (`backplane-voice`).
+- **Other agents (Codex, Grok, …) and FreeCAD:** add them with `extraPackages` in `flake.nix`.
+
+## Layout
+
+- `flake.nix`: inputs and per-system outputs. This is where git identity and extra packages are set. The Backplane source is the flake input `backplane-src`, pinned to a release tag.
+- `vm.nix`: the guest module (hub service, volume, port forward, pairing, GUI) and the host-side launcher.
+- `pkgs/backplane/`: everything built from source, with [crane](https://github.com/ipetkov/crane).
+  - `default.nix`: the hub plus `backplane-step2glb` (CMake against nixpkgs' OpenCascade).
+  - `gpui.nix`: the desktop client, without CEF, with thin LTO instead of upstream's fat LTO.
+  - A source build carries no telemetry key and no Google OAuth client.
+
+## Builds and caching
+
+crane builds each Rust program in two derivations:
+
+1. **Dependencies:** the crates.io dependencies alone (`.#backplane-deps`, `.#backplane-gpui-deps`). They change only with the lockfile.
+2. **The program:** built on top of those artifacts. Changes to build steps rebuild only this part.
+
+Nothing of either comes from cache.nixos.org; the Rust toolchain and system libraries do. To keep the dependency builds through garbage collection:
+
+```sh
+nix build .#backplane-deps .#backplane-gpui-deps -o .gcroots/deps
+```
+
+To share builds between machines, you'd need your own binary cache (cachix, attic, `nix copy`).
+
+Bumping Backplane: change the tag of `backplane-src` and `backplaneVersion` in
+`flake.nix`, then run `nix flake update backplane-src`.
+
+## Coupling to agent-sandbox-kit
+
+`vm.nix` replaces the kit's `microvm.extraArgsScript` to add the hub's port
+forward and the GPU, and reuses the kit's netdev id, MAC and `romfile=`
+setting, its `agent-ctl` service and `/mnt/agent-ctl` files, and its
+`workspace` symlink in the run directory (the hub image path goes through it).
+Changes to those in `agent-microvm.nix` need the same change here.
