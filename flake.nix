@@ -77,16 +77,17 @@
       # `nix build .#backplane` / `.#backplane-gpui` for the packages alone.
       # The *-deps outputs are crane's compiled dependencies; keep them from
       # being garbage-collected with e.g.
-      #   nix build .#backplane-deps .#backplane-gpui-deps -o .gcroots/deps
+      #   nix build .#backplane-deps .#backplane-gpui-deps .#backplane-voice-deps -o .gcroots/deps
       packages = forAllSystems (system: {
         default = vms.${system}.launcher;
         launcher = vms.${system}.launcher;
-        inherit (vms.${system}) backplane backplane-gpui runner;
+        inherit (vms.${system}) backplane backplane-gpui backplane-voice runner;
         solidcraft = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/solidcraft.nix { };
         # Backplane's KiCad fork, prebuilt bundle (x86_64 only)
         backplane-kicad-bin = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/backplane-kicad/bin.nix { };
         backplane-deps = vms.${system}.backplane.cargoArtifacts;
         backplane-gpui-deps = vms.${system}.backplane-gpui.cargoArtifacts;
+        backplane-voice-deps = vms.${system}.backplane-voice.cargoArtifacts;
       });
 
       apps = forAllSystems (system: {

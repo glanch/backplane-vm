@@ -35,6 +35,7 @@ path inside the VM.
 | `backplane-vm gui kicad` | another GUI program from the VM (e.g. `kicad`, `pcbnew`) |
 | `BACKPLANE_VM_PORT=N` | host port for the web UI (default 3800, else a free one) |
 | `BACKPLANE_VM_GUI=0` | don't open the desktop client on start |
+| `BACKPLANE_VM_AUDIO=0` | no sound card (and so no microphone) in the VM for this run |
 | `<workspace>/.backplane-vm/gui.log` | log of the client started with the VM (host) |
 | `journalctl -u backplane-hub` | hub log (in the VM) |
 
@@ -57,6 +58,32 @@ your compositor. They can open windows, which could mimic host dialogs, and they
 get the clipboard when one of their windows is focused. waypipe on the host
 parses what the VM sends. Without the GUI (`BACKPLANE_VM_GUI=0`, or
 `graphics = false`), none of that applies.
+
+## Dictation
+
+`backplane-voice` (`pkgs/backplane/voice.nix`) is built from source, and the
+hub finds it through `BACKPLANE_VOICE_BIN`.
+
+1. **Microphone.** The VM gets a `virtio-sound-pci` card. qemu connects it to
+   the host's PipeWire: the card's input is your default microphone, and its
+   output is the default sink.
+2. **Recording in the VM.** The guest has plain ALSA, no PipeWire. The hub
+   (user `agent`, group `audio`) records with `arecord` on `default`, a
+   `plug` that converts to 16 kHz mono.
+3. **Local model.** Go to Settings → Voice → download the local model. The
+   helper fetches the sherpa-onnx runtime, Silero VAD, Parakeet TDT 0.6B (v2
+   English, or v3 with 25 languages) and the end-of-turn model, ~0.5 GB in
+   all. They go into `hub.img`, each file checked against the pins in the
+   helper. The runtime's libraries are prebuilt. They need only `libstdc++`
+   beyond the process, which the wrapper puts on `LD_LIBRARY_PATH`. While
+   loaded, the model takes ~0.7 GB of the VM's RAM.
+
+**Security cost.** While the VM runs, everything in it, agents included,
+can record your default microphone whenever it likes. You can see it on the
+host: the recording shows up as the PipeWire stream `backplane-vm-mic`, for
+example in pavucontrol, and in the desktop's microphone indicator.
+`BACKPLANE_VM_AUDIO=0` (per run) or `voice = false` (in `flake.nix`) removes
+the card. If the host has no PipeWire socket, the VM boots without one.
 
 ## What is isolated, and what is not
 
@@ -83,7 +110,7 @@ What the VM can still reach or do:
 
 - **Expected to work:** board, schematic, 3D and mech viewers in the desktop client, `kicad-cli` exports, ERC/DRC, git, threads, bots, and the web UI.
 - **KiCad is [Backplane's fork](https://github.com/BackplaneWorks/Backplane_KiCad)**, which agents edit boards and schematics through (IPC). It comes from the official self-contained Linux bundle (`pkgs/backplane-kicad/bin.nix`, x86_64 only, ~1 GB download, ~4 GB unpacked). The bundle starts its programs through its own loader and libraries, so Nix leaves it untouched. `pkgs/backplane-kicad/release.nix` also pins the fork's source tarball, for a later build from source. Stock KiCad instead: `kicad = pkgs: pkgs.kicad-small;`. KiCad's GUI from the VM: `backplane-vm gui kicad`.
-- **Not built:** the Browser tab, because the client is built without CEF, and dictation (`backplane-voice`).
+- **Not built:** the Browser tab, because the client is built without CEF.
 - **FreeCAD** comes from nixpkgs, and **SolidCraft** from its release tarball at the version Backplane pins (`pkgs/solidcraft.nix`). The hub finds them through `BACKPLANE_FREECAD` and `BACKPLANE_SOLIDCRAFT`. Switch them off with `freecad = _: null;` or `solidcraft = false;`.
 - **Other agents (Codex, Grok, …):** add them with `extraPackages` in `flake.nix`.
 
@@ -94,6 +121,7 @@ What the VM can still reach or do:
 - `pkgs/backplane/`: everything built from source, with [crane](https://github.com/ipetkov/crane).
   - `default.nix`: the hub plus `backplane-step2glb` (CMake against nixpkgs' OpenCascade).
   - `gpui.nix`: the desktop client, without CEF, with thin LTO instead of upstream's fat LTO.
+  - `voice.nix`: the dictation helper. The local engine's runtime and models are downloaded at run time, not by Nix.
 - `pkgs/solidcraft.nix`: SolidCraft from the official release (not built from source: ~1.3 GB of Rust).
 - `pkgs/backplane-kicad/`: Backplane's KiCad fork. `release.nix` (version, bundle and source hashes), `bin.nix` (the bundle; a `source.nix` can sit beside it later).
   - A source build carries no telemetry key and no Google OAuth client.
@@ -102,13 +130,13 @@ What the VM can still reach or do:
 
 crane builds each Rust program in two derivations:
 
-1. **Dependencies:** the crates.io dependencies alone (`.#backplane-deps`, `.#backplane-gpui-deps`). They change only with the lockfile.
+1. **Dependencies:** the crates.io dependencies alone (`.#backplane-deps`, `.#backplane-gpui-deps`, `.#backplane-voice-deps`). They change only with the lockfile.
 2. **The program:** built on top of those artifacts. Changes to build steps rebuild only this part.
 
 Nothing of either comes from cache.nixos.org; the Rust toolchain and system libraries do. To keep the dependency builds through garbage collection:
 
 ```sh
-nix build .#backplane-deps .#backplane-gpui-deps -o .gcroots/deps
+nix build .#backplane-deps .#backplane-gpui-deps .#backplane-voice-deps -o .gcroots/deps
 ```
 
 To share builds between machines, you'd need your own binary cache (cachix, attic, `nix copy`).
@@ -119,7 +147,7 @@ Bumping Backplane: change the tag of `backplane-src` and `backplaneVersion` in
 ## Coupling to agent-sandbox-kit
 
 `vm.nix` replaces the kit's `microvm.extraArgsScript` to add the hub's port
-forward and the GPU, and reuses the kit's netdev id, MAC and `romfile=`
+forward, the debug console and the sound card, and reuses the kit's netdev id, MAC and `romfile=`
 setting, its `agent-ctl` service and `/mnt/agent-ctl` files, and its
 `workspace` symlink in the run directory (the hub image path goes through it).
 Changes to those in `agent-microvm.nix` need the same change here.

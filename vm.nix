@@ -91,6 +91,12 @@
   # (qemu's virtio-gpu-rutabaga cross-domain was tried first: rutabaga_gfx
   # 0.1.6's FFI aborted qemu as soon as the guest proxy connected.)
   graphics ? true,
+  # Dictation (Settings > Voice): builds backplane-voice and gives the VM a
+  # sound card (virtio-sound) whose input is the host's default microphone,
+  # through qemu's PipeWire backend. The local engine (Parakeet via
+  # sherpa-onnx, ~0.5 GB download, ~0.7 GB RAM while loaded) runs in the
+  # VM. Per run: BACKPLANE_VM_AUDIO=0, or no PipeWire on the host: no card.
+  voice ? true,
   # Extra NixOS modules for the guest
   extraModules ? [ ],
 }:
@@ -119,12 +125,13 @@ let
     {
       backplane = pkgs.callPackage ./pkgs/backplane args;
       backplane-gpui = pkgs.callPackage ./pkgs/backplane/gpui.nix args;
+      backplane-voice = pkgs.callPackage ./pkgs/backplane/voice.nix args;
     };
 
   backplaneModule =
     { lib, pkgs, ... }:
     let
-      inherit (backplanePackages pkgs) backplane backplane-gpui;
+      inherit (backplanePackages pkgs) backplane backplane-gpui backplane-voice;
       kicadPkg = kicad pkgs;
       freecadPkg = freecad pkgs;
       solidcraftPkg = if solidcraft then pkgs.callPackage ./pkgs/solidcraft.nix { } else null;
@@ -234,6 +241,10 @@ let
         # The folder holding solidcraft and solidcraft-cli
         BACKPLANE_SOLIDCRAFT = "${solidcraftPkg}/bin";
       }
+      // lib.optionalAttrs voice {
+        # The hub looks for the helper beside its own binary otherwise
+        BACKPLANE_VOICE_BIN = "${backplane-voice}/bin/backplane-voice";
+      }
       // env;
 
       # Runs as agent inside an ssh session (via the kit's agent-enter)
@@ -317,6 +328,17 @@ let
           echo "-device virtio-serial-pci,id=dbgserial" \
             "-chardev socket,id=dbgcon,path=debug.sock,server=on,wait=off" \
             "-device virtconsole,bus=dbgserial.0,chardev=dbgcon"
+          ${lib.optionalString voice ''
+            # Sound card for dictation: the guest's capture is the host's
+            # default PipeWire source (shows up there as a qemu stream while
+            # the guest records); its playback goes to the default sink.
+            # Without a PipeWire socket qemu would refuse to start: no card.
+            rt=''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
+            if [ "''${BACKPLANE_VM_AUDIO:-1}" != 0 ] && [ -S "$rt/''${PIPEWIRE_REMOTE:-pipewire-0}" ]; then
+              echo "-audiodev pipewire,id=snd0,in.stream-name=${name}-mic,out.stream-name=${name}" \
+                "-device virtio-sound-pci,audiodev=snd0"
+            fi
+          ''}
         ''}";
       };
 
@@ -334,6 +356,19 @@ let
         ];
       };
       systemd.targets.getty.wants = [ "serial-getty@hvc0.service" ];
+
+      # Dictation: plain ALSA on the virtio sound card (no PipeWire in the
+      # guest). The helper records with `arecord -f S16_LE -r 16000 -c 1` on
+      # the default device; `plug` converts from the card's own formats.
+      boot.kernelModules = lib.optional voice "virtio_snd";
+      environment.etc."asound.conf" = lib.mkIf voice {
+        text = ''
+          pcm.!default { type plug; slave.pcm "hw:0" }
+          ctl.!default { type hw; card 0 }
+        '';
+      };
+      # /dev/snd/*: the hub (and so its voice helper) runs as agent
+      users.users.agent.extraGroups = lib.optional voice "audio";
 
       # Mesa (lavapipe: Vulkan on the CPU) for the desktop client
       hardware.graphics.enable = graphics;
@@ -424,6 +459,10 @@ let
         backplane-gui
         with-x11
         pkgs.waypipe
+      ]
+      ++ lib.optionals voice [
+        backplane-voice
+        pkgs.alsa-utils
       ]
       ++ hubPath;
     };
@@ -606,5 +645,5 @@ in
 {
   inherit (vm) nixosConfiguration runner;
   inherit launcher;
-  inherit (backplanePackages pkgs) backplane backplane-gpui;
+  inherit (backplanePackages pkgs) backplane backplane-gpui backplane-voice;
 }
