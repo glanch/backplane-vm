@@ -18091,5 +18091,26 @@
 		(net "3V3_SRCLK")
 		(uuid "e81472dc-bbd8-4aab-aafd-9ae4a008077c")
 	)
+	(zone
+		(net "GND")
+		(layers "F.Cu" "B.Cu")
+		(uuid "fced2bdc-8ecb-4240-9c28-6e85095e7551")
+		(name "GND")
+		(hatch edge 0)
+		(connect_pads
+			(clearance 0.3)
+		)
+		(min_thickness 0.25)
+		(fill
+			(thermal_gap 0)
+			(thermal_bridge_width 0)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 0.5 0.5) (xy 95.5 0.5) (xy 95.5 94.5) (xy 0.5 94.5)
+			)
+		)
+	)
 	(embedded_fonts no)
 )
