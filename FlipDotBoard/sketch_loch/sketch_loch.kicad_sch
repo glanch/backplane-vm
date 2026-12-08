@@ -10617,7 +10617,7 @@
 	(symbol
 		(lib_name "VCC_1")
 		(lib_id "power:VCC")
-		(at 40 194.92 0)
+		(at 40.64 195.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10627,7 +10627,7 @@
 		(dnp no)
 		(uuid "10f913ba-da0a-4f90-bad4-3e9e0c5b03bf")
 		(property "Reference" "#PWR045"
-			(at 40 198.73 0)
+			(at 40.64 199.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10638,7 +10638,7 @@
 			)
 		)
 		(property "Value" "VCC"
-			(at 40 191.364 0)
+			(at 40.64 192.024 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10648,7 +10648,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 40 194.92 0)
+			(at 40.64 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10659,7 +10659,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 40 194.92 0)
+			(at 40.64 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10670,7 +10670,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 40 194.92 0)
+			(at 40.64 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10901,7 +10901,7 @@
 	(symbol
 		(lib_name "GND_2")
 		(lib_id "power:GND")
-		(at 55 205.08 0)
+		(at 55.64 205.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10911,7 +10911,7 @@
 		(dnp no)
 		(uuid "18d4295a-7088-4036-9a1a-64304b48d39e")
 		(property "Reference" "#PWR048"
-			(at 55 211.43 0)
+			(at 55.64 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10922,7 +10922,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 55 208.89 0)
+			(at 55.64 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10932,7 +10932,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 55 205.08 0)
+			(at 55.64 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10943,7 +10943,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 55 205.08 0)
+			(at 55.64 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10954,7 +10954,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 55 205.08 0)
+			(at 55.64 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13276,7 +13276,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Device:C_Small")
 		(lib_id "Device:C_Small")
 		(at 160 200 0)
 		(unit 1)
@@ -13314,6 +13313,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Datasheet" ""
 			(at 160 200 0)
@@ -13749,9 +13753,8 @@
 		)
 	)
 	(symbol
-		(lib_name "Device:C_Small")
 		(lib_id "Device:C_Small")
-		(at 40 200 0)
+		(at 40.64 200.66 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13761,7 +13764,7 @@
 		(dnp no)
 		(uuid "71eee904-e12e-4161-8a2b-ce1220f50b50")
 		(property "Reference" "C1"
-			(at 40.254 198.222 0)
+			(at 40.894 198.882 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13772,7 +13775,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 40.254 202.032 0)
+			(at 40.894 202.692 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13783,13 +13786,18 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
-			(at 40 200 0)
+			(at 40.64 200.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Datasheet" ""
-			(at 40 200 0)
+			(at 40.64 200.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13800,7 +13808,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
-			(at 40 210.16 0)
+			(at 40.64 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14822,7 +14830,7 @@
 	(symbol
 		(lib_name "GND_1")
 		(lib_id "power:GND")
-		(at 40 205.08 0)
+		(at 40.64 205.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14832,7 +14840,7 @@
 		(dnp no)
 		(uuid "9e43d3a4-0f1a-4cad-884e-6751951ff0f5")
 		(property "Reference" "#PWR046"
-			(at 40 211.43 0)
+			(at 40.64 212.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14843,7 +14851,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 40 208.89 0)
+			(at 40.64 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14853,7 +14861,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 40 205.08 0)
+			(at 40.64 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14864,7 +14872,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 40 205.08 0)
+			(at 40.64 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14875,7 +14883,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 40 205.08 0)
+			(at 40.64 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14898,7 +14906,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Device:C_Small")
 		(lib_id "Device:C_Small")
 		(at 85 200 0)
 		(unit 1)
@@ -14936,6 +14943,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Datasheet" ""
 			(at 85 200 0)
@@ -14975,7 +14987,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Device:C_Polarized_Small")
 		(lib_id "Device:C_Polarized_Small")
 		(at 190 200 0)
 		(unit 1)
@@ -15013,6 +15024,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Datasheet" ""
 			(at 190 200 0)
@@ -15366,7 +15382,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Device:C_Small")
 		(lib_id "Device:C_Small")
 		(at 100 200 0)
 		(unit 1)
@@ -15404,6 +15419,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Datasheet" ""
 			(at 100 200 0)
@@ -15524,7 +15544,7 @@
 	(symbol
 		(lib_name "VCC_2")
 		(lib_id "power:VCC")
-		(at 55 194.92 0)
+		(at 55.64 195.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15534,7 +15554,7 @@
 		(dnp no)
 		(uuid "ae99d380-b19b-4115-a6b8-2559094bfd70")
 		(property "Reference" "#PWR047"
-			(at 55 198.73 0)
+			(at 55.64 199.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15545,7 +15565,7 @@
 			)
 		)
 		(property "Value" "VCC"
-			(at 55 191.364 0)
+			(at 55.64 192.024 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15555,7 +15575,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 55 194.92 0)
+			(at 55.64 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15566,7 +15586,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 55 194.92 0)
+			(at 55.64 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15577,7 +15597,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 55 194.92 0)
+			(at 55.64 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15600,7 +15620,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Device:C_Polarized_Small")
 		(lib_id "Device:C_Polarized_Small")
 		(at 175 200 0)
 		(unit 1)
@@ -15638,6 +15657,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Datasheet" ""
 			(at 175 200 0)
@@ -16350,7 +16374,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Device:C_Small")
 		(lib_id "Device:C_Small")
 		(at 130 200 0)
 		(unit 1)
@@ -16388,6 +16411,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Datasheet" ""
 			(at 130 200 0)
@@ -16505,7 +16533,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Device:C_Small")
 		(lib_id "Device:C_Small")
 		(at 145 200 0)
 		(unit 1)
@@ -16543,6 +16570,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Datasheet" ""
 			(at 145 200 0)
@@ -16835,7 +16867,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Device:C_Small")
 		(lib_id "Device:C_Small")
 		(at 70 200 0)
 		(unit 1)
@@ -16873,6 +16904,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Datasheet" ""
 			(at 70 200 0)
@@ -18045,7 +18081,6 @@
 		)
 	)
 	(symbol
-		(lib_name "Device:C_Small")
 		(lib_id "Device:C_Small")
 		(at 115 200 0)
 		(unit 1)
@@ -18083,6 +18118,11 @@
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Datasheet" ""
 			(at 115 200 0)
@@ -18200,9 +18240,8 @@
 		)
 	)
 	(symbol
-		(lib_name "Device:C_Small")
 		(lib_id "Device:C_Small")
-		(at 55 200 0)
+		(at 55.64 200.66 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18212,7 +18251,7 @@
 		(dnp no)
 		(uuid "f93cc3a3-28f3-4266-b4a9-e56d213188fb")
 		(property "Reference" "C2"
-			(at 55.254 198.222 0)
+			(at 55.894 198.882 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18223,7 +18262,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 55.254 202.032 0)
+			(at 55.894 202.692 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18234,13 +18273,18 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
-			(at 55 200 0)
+			(at 55.64 200.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(property "Datasheet" ""
-			(at 55 200 0)
+			(at 55.64 200.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18251,7 +18295,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor, small symbol"
-			(at 55 210.16 0)
+			(at 55.64 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
