@@ -9523,14 +9523,14 @@
 		(layer "F.Cu")
 		(uuid "cb052944-8c57-432c-9544-5789a680f90a")
 		(transform
-			(translate 38 28)
+			(translate 46 32)
 			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "Through hole straight pin header, 1x04, 2.54mm pitch, single row")
 		(tags "Through hole pin header THT 1x04 2.54mm single row")
 		(property "Reference" "J4"
-			(at -10.1 68.52 270)
+			(at -6.1 60.52 270)
 			(layer "F.SilkS")
 			(uuid "b4718dd9-b735-41ff-8c10-2c8fbcb4c470")
 			(effects
@@ -9541,7 +9541,7 @@
 			)
 		)
 		(property "Value" "Conn_01x04"
-			(at -10.1 56.14 270)
+			(at -6.1 48.14 270)
 			(layer "F.Fab")
 			(uuid "16e3dcd3-b082-4be6-89ab-aaa052c35e7f")
 			(effects
@@ -9552,7 +9552,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at -10.1 66.14 270)
+			(at -6.1 58.14 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b8acc6aa-45b3-4e31-abb6-84a4d498313a")
@@ -9564,7 +9564,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at -10.1 66.14 270)
+			(at -6.1 58.14 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f0aacecf-4de5-458a-903d-e882b2d41685")
