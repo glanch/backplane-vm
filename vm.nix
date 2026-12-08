@@ -57,10 +57,24 @@
   hubSize ? 20480,
   # Host port tried first for the hub's web UI (BACKPLANE_VM_PORT overrides)
   defaultHostPort ? 3800,
-  # pkgs -> KiCad package providing kicad-cli, or null for none. The stock
-  # KiCad gives viewers, plots and exports; agents editing boards through
-  # IPC need Backplane's KiCad fork, which is not packaged here.
-  kicad ? (pkgs: pkgs.kicad-small),
+  # pkgs -> KiCad package providing kicad-cli (and the GUI programs), or
+  # null for none. Default: Backplane's KiCad fork (agents edit boards and
+  # schematics through its IPC APIs), from its official bundle
+  # (./pkgs/backplane-kicad/bin.nix; x86_64 only). Stock KiCad instead
+  # (viewing and export only): (pkgs: pkgs.kicad-small)
+  kicad ? (
+    pkgs:
+    if pkgs.stdenv.hostPlatform.isx86_64 then
+      pkgs.callPackage ./pkgs/backplane-kicad/bin.nix { }
+    else
+      pkgs.kicad-small
+  ),
+  # pkgs -> FreeCAD (agents model enclosures/brackets with it; the hub also
+  # meshes STEP with it when step2glb can't), or null for none
+  freecad ? (pkgs: pkgs.freecad),
+  # SolidCraft (./pkgs/solidcraft.nix, the version the hub pins): parametric
+  # CAD for mechanical parts, the agents' solidcraft_* MCP tools
+  solidcraft ? true,
   # pkgs -> extra programs on the hub's (and so the agents') PATH,
   # e.g. (pkgs: [ pkgs.codex pkgs.freecad ])
   extraPackages ? (pkgs: [ ]),
@@ -112,6 +126,8 @@ let
     let
       inherit (backplanePackages pkgs) backplane backplane-gpui;
       kicadPkg = kicad pkgs;
+      freecadPkg = freecad pkgs;
+      solidcraftPkg = if solidcraft then pkgs.callPackage ./pkgs/solidcraft.nix { } else null;
 
       # Runs a program under waypipe (WAYLAND_DISPLAY set by `waypipe server`)
       # with an X server for X11-only programs: xwayland-satellite turns X
@@ -194,6 +210,8 @@ let
           python3
         ])
         ++ lib.optional (kicadPkg != null) kicadPkg
+        ++ lib.optional (freecadPkg != null) freecadPkg
+        ++ lib.optional (solidcraftPkg != null) solidcraftPkg
         ++ extraPackages pkgs;
 
       hubEnv = {
@@ -204,7 +222,17 @@ let
         BACKPLANE_NO_SCOPE = "1";
       }
       // lib.optionalAttrs (kicadPkg != null) {
-        BACKPLANE_KICAD_CLI = "${kicadPkg}/bin/kicad-cli";
+        # The hub takes dirname(dirname(kicad-cli)) as the runtime's root and
+        # recognises the fork by the manifest.json there (ipc.rs read_runtime),
+        # so a package may point it at a kicad-cli inside its own layout
+        BACKPLANE_KICAD_CLI = kicadPkg.passthru.kicadCli or "${kicadPkg}/bin/kicad-cli";
+      }
+      // lib.optionalAttrs (freecadPkg != null) {
+        BACKPLANE_FREECAD = "${freecadPkg}/bin/FreeCADCmd";
+      }
+      // lib.optionalAttrs (solidcraftPkg != null) {
+        # The folder holding solidcraft and solidcraft-cli
+        BACKPLANE_SOLIDCRAFT = "${solidcraftPkg}/bin";
       }
       // env;
 

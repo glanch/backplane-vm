@@ -82,6 +82,9 @@
         default = vms.${system}.launcher;
         launcher = vms.${system}.launcher;
         inherit (vms.${system}) backplane backplane-gpui runner;
+        solidcraft = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/solidcraft.nix { };
+        # Backplane's KiCad fork, prebuilt bundle (x86_64 only)
+        backplane-kicad-bin = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/backplane-kicad/bin.nix { };
         backplane-deps = vms.${system}.backplane.cargoArtifacts;
         backplane-gpui-deps = vms.${system}.backplane-gpui.cargoArtifacts;
       });

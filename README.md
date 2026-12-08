@@ -82,9 +82,10 @@ What the VM can still reach or do:
 ## What works and what doesn't
 
 - **Expected to work:** board, schematic, 3D and mech viewers in the desktop client, `kicad-cli` exports, ERC/DRC, git, threads, bots, and the web UI.
-- **Editing through KiCad's IPC and the embedded KiCad editor need [Backplane's KiCad fork](https://github.com/BackplaneWorks/Backplane_KiCad).** It isn't packaged here; the stock `kicad-small` is used. Backplane's own "Install KiCad" in Settings might work thanks to nix-ld, but that is untested.
+- **KiCad is [Backplane's fork](https://github.com/BackplaneWorks/Backplane_KiCad)**, which agents edit boards and schematics through (IPC). It comes from the official self-contained Linux bundle (`pkgs/backplane-kicad/bin.nix`, x86_64 only, ~1 GB download, ~4 GB unpacked). The bundle starts its programs through its own loader and libraries, so Nix leaves it untouched. `pkgs/backplane-kicad/release.nix` also pins the fork's source tarball, for a later build from source. Stock KiCad instead: `kicad = pkgs: pkgs.kicad-small;`. KiCad's GUI from the VM: `backplane-vm gui kicad`.
 - **Not built:** the Browser tab, because the client is built without CEF, and dictation (`backplane-voice`).
-- **Other agents (Codex, Grok, …) and FreeCAD:** add them with `extraPackages` in `flake.nix`.
+- **FreeCAD** comes from nixpkgs, and **SolidCraft** from its release tarball at the version Backplane pins (`pkgs/solidcraft.nix`). The hub finds them through `BACKPLANE_FREECAD` and `BACKPLANE_SOLIDCRAFT`. Switch them off with `freecad = _: null;` or `solidcraft = false;`.
+- **Other agents (Codex, Grok, …):** add them with `extraPackages` in `flake.nix`.
 
 ## Layout
 
@@ -93,6 +94,8 @@ What the VM can still reach or do:
 - `pkgs/backplane/`: everything built from source, with [crane](https://github.com/ipetkov/crane).
   - `default.nix`: the hub plus `backplane-step2glb` (CMake against nixpkgs' OpenCascade).
   - `gpui.nix`: the desktop client, without CEF, with thin LTO instead of upstream's fat LTO.
+- `pkgs/solidcraft.nix`: SolidCraft from the official release (not built from source: ~1.3 GB of Rust).
+- `pkgs/backplane-kicad/`: Backplane's KiCad fork. `release.nix` (version, bundle and source hashes), `bin.nix` (the bundle; a `source.nix` can sit beside it later).
   - A source build carries no telemetry key and no Google OAuth client.
 
 ## Builds and caching
