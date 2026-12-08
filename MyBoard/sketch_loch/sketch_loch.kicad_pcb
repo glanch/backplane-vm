@@ -93,14 +93,14 @@
 		(layer "F.Cu")
 		(uuid "03c7eadb-cd42-4a12-af51-d899463448b3")
 		(transform
-			(translate 89.5 48.6)
-			(rotate 90)
+			(translate 135.62 82)
+			(rotate 180)
 			(scale 1 1)
 		)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=5*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 5mm width 2.5mm Capacitor")
 		(property "Reference" "C5"
-			(at 46.1 -17 90)
+			(at 63.12 79.5 180)
 			(layer "F.SilkS")
 			(uuid "9593765e-f7bc-4db3-a7b7-47df27a67518")
 			(effects
@@ -111,7 +111,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 41.1 -17 90)
+			(at 63.12 74.5 180)
 			(layer "F.Fab")
 			(uuid "4b506a26-e037-42a4-b192-8caef60f302a")
 			(effects
@@ -122,7 +122,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 43.6 -19.5 90)
+			(at 65.62 77 180)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "4959853a-d7c8-4a87-8b7e-d94c8de3a6c1")
@@ -133,7 +133,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 43.6 -19.5 90)
+			(at 65.62 77 180)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "612a8e63-c203-473b-bf7a-de803e0c273b")
@@ -144,10 +144,10 @@
 			)
 		)
 		(property "KiLib_Generator" "capacitor/THT/other"
-			(at 0 0 90)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "875742b7-bacf-4c68-a3db-fe7e04c92755")
+			(uuid "4ab78d17-b527-4487-a9d4-72bdd78205fd")
 			(effects
 				(font
 					(size 1 1)
@@ -243,7 +243,7 @@
 			(uuid "8f01732e-e92e-4d9a-9374-58e2d377b3af")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 2.5 0 90)
+			(at 2.5 0 180)
 			(layer "F.Fab")
 			(uuid "8c32688d-c05e-4d9b-a75e-4db4c5c49d78")
 			(effects
@@ -254,7 +254,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0 90)
+			(at 0 0 180)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -263,7 +263,7 @@
 			(uuid "2dcd8af9-9ded-4510-8452-8df2e8b39782")
 		)
 		(pad "2" thru_hole circle
-			(at 5 0 90)
+			(at 5 0 180)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -6548,14 +6548,14 @@
 		(layer "F.Cu")
 		(uuid "a102b2b2-22a7-4173-b26d-f71edf4a77fe")
 		(transform
-			(translate 117.5 48.6)
-			(rotate 90)
+			(translate 137.62 36.5)
+			(rotate 180)
 			(scale 1 1)
 		)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=5*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 5mm width 2.5mm Capacitor")
 		(property "Reference" "C6"
-			(at 46.1 -35 90)
+			(at 55.12 34 180)
 			(layer "F.SilkS")
 			(uuid "e007049c-4132-46d1-b8c7-5e80f870684a")
 			(effects
@@ -6566,7 +6566,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 41.1 -35 90)
+			(at 55.12 29 180)
 			(layer "F.Fab")
 			(uuid "ed11bbb3-e11d-488a-a423-e571ad567905")
 			(effects
@@ -6577,7 +6577,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 43.6 -37.5 90)
+			(at 57.62 31.5 180)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7af0d97a-e40a-4854-a857-47b34d70e7f2")
@@ -6588,7 +6588,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 43.6 -37.5 90)
+			(at 57.62 31.5 180)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "426b7635-b1ad-443c-bb86-7c348637000f")
@@ -6599,10 +6599,10 @@
 			)
 		)
 		(property "KiLib_Generator" "capacitor/THT/other"
-			(at 0 0 90)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "6f897290-deff-4b64-91a3-329bbfe4f9b5")
+			(uuid "586157df-9f35-45cc-bbbe-2ce63a4d6e29")
 			(effects
 				(font
 					(size 1 1)
@@ -6698,7 +6698,7 @@
 			(uuid "6afc024e-4011-486a-8f01-c35847d4fa2c")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 2.5 0 90)
+			(at 2.5 0 180)
 			(layer "F.Fab")
 			(uuid "003a582e-2618-4b41-b7a1-87b4ecdda7f9")
 			(effects
@@ -6709,7 +6709,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0 90)
+			(at 0 0 180)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -6718,7 +6718,7 @@
 			(uuid "32be8f9a-a4b8-49e4-a5aa-be0afd62a2e1")
 		)
 		(pad "2" thru_hole circle
-			(at 5 0 90)
+			(at 5 0 180)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -12568,6 +12568,22 @@
 		(net "EN_A")
 		(uuid "634d2246-34e9-4db9-a00c-78d6cccf0cfd")
 	)
+	(segment
+		(start 116.655 101.499504)
+		(end 116.655 111.265)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "EN_B")
+		(uuid "13e05eb1-26f8-45e8-82fb-635bc50f6949")
+	)
+	(segment
+		(start 116.655 111.265)
+		(end 115.38 112.54)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "EN_B")
+		(uuid "b572b0e4-b7eb-4815-9229-275d302dc7b9")
+	)
 	(via
 		(at 115.591771 73.974504)
 		(size 0.6)
@@ -12575,6 +12591,134 @@
 		(layers "F.Cu" "B.Cu")
 		(net "EN_B")
 		(uuid "2adf2c47-11a6-4cb8-9f6e-296c52883945")
+	)
+	(via
+		(at 116.655 101.499504)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "EN_B")
+		(uuid "46e272cc-0873-47c7-9a26-e7c0e7370aec")
+	)
+	(segment
+		(start 128 85.869504)
+		(end 121.88 79.749504)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "EN_B")
+		(uuid "002037da-8b75-423e-9265-944e82ea7569")
+	)
+	(segment
+		(start 116.08 73.974504)
+		(end 115.591771 73.974504)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "EN_B")
+		(uuid "2dc14e1a-7844-4c12-9000-1502382cf5a4")
+	)
+	(segment
+		(start 118.13 76.024504)
+		(end 116.08 73.974504)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "EN_B")
+		(uuid "2e9c7eee-6a8d-4bf4-ba9d-acdbeb625bfe")
+	)
+	(segment
+		(start 118.13 76.749504)
+		(end 118.13 76.024504)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "EN_B")
+		(uuid "3bdefd89-0b79-4543-a8bf-792c53cd3aff")
+	)
+	(segment
+		(start 121.88 79.749504)
+		(end 121.13 79.749504)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "EN_B")
+		(uuid "4e1b8a33-0039-4291-a567-b5295a789104")
+	)
+	(segment
+		(start 128 86)
+		(end 128 85.869504)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "EN_B")
+		(uuid "57dba121-3a85-43cc-b209-aeeeab9c66e1")
+	)
+	(segment
+		(start 128 86)
+		(end 116.655 97.345)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "EN_B")
+		(uuid "9d2b6f65-9300-458f-8334-f328c46130f9")
+	)
+	(segment
+		(start 121.13 79.749504)
+		(end 118.13 76.749504)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "EN_B")
+		(uuid "dcb2f5a2-53d2-4548-aac5-a2b5508a499f")
+	)
+	(segment
+		(start 116.655 97.345)
+		(end 116.655 101.499504)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "EN_B")
+		(uuid "f2518ced-dfca-464d-8637-1f69d23dae01")
+	)
+	(segment
+		(start 112.84 103.7)
+		(end 112.84 110)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "EN_C")
+		(uuid "d6bd73a6-9a5a-49ed-b2e7-3d8d05edc636")
+	)
+	(segment
+		(start 128 88.54)
+		(end 112.84 103.7)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "EN_C")
+		(uuid "eb551538-48d6-4c0d-90b2-f9294455175b")
+	)
+	(segment
+		(start 128 91.08)
+		(end 114.115 104.965)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "EN_D")
+		(uuid "02840cce-3651-46d7-8d42-08d4164fb817")
+	)
+	(segment
+		(start 114.115 104.965)
+		(end 114.115 110.78)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "EN_D")
+		(uuid "1c49e2b3-26da-40fe-af39-d7b220d20046")
+	)
+	(segment
+		(start 112.84 112.055)
+		(end 112.84 112.54)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "EN_D")
+		(uuid "2a433707-7b71-4afc-accf-5d4fbef88e05")
+	)
+	(segment
+		(start 114.115 110.78)
+		(end 112.84 112.055)
+		(width 0.25)
+		(layer "B.Cu")
+		(net "EN_D")
+		(uuid "d7655d05-466d-47f8-9bf9-08c07d5deda6")
 	)
 	(via
 		(at 72.403526 87.505858)
