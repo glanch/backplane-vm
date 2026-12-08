@@ -56,6 +56,10 @@
           backplaneSrc = backplane-src;
           backplaneRev = backplane-src.rev;
 
+          # Parallel rustc jobs for the hub and client crates (default 4,
+          # sized for 16 GiB of RAM; ~4 GiB each):
+          # buildJobs = 12;
+
           # Git identity for the commits the hub makes at the end of turns
           # env = {
           #   GIT_AUTHOR_NAME = "…";

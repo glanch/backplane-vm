@@ -23,6 +23,8 @@
   backplaneSrc,
   version,
   rev,
+  # Max parallel rustc jobs for the client crate itself (RAM: ~4 GiB each)
+  buildJobs ? 4,
   pkg-config,
   freetype,
   fontconfig,
@@ -120,9 +122,9 @@ craneLib.buildPackage (
     inherit cargoArtifacts;
 
     env = commonArgs.env // {
-      # At most 4 of the client's 16 codegen units at once (memory; see
+      # At most `buildJobs` of the client's 16 codegen units at once (memory; see
       # ./default.nix). Not part of any fingerprint, so cargoArtifacts stay valid.
-      CARGO_BUILD_JOBS = "4";
+      CARGO_BUILD_JOBS = toString buildJobs;
       BACKPLANE_COMMIT = builtins.substring 0 10 rev;
     };
 

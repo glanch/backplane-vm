@@ -21,6 +21,8 @@
   backplaneSrc,
   version,
   rev,
+  # Max parallel rustc jobs for the hub crate itself (RAM: ~4 GiB each)
+  buildJobs ? 4,
   cmake,
   ninja,
   opencascade-occt,
@@ -105,7 +107,7 @@ craneLib.buildPackage (
     nativeBuildInputs = [ python3 ];
 
     env = {
-      CARGO_BUILD_JOBS = "4";
+      CARGO_BUILD_JOBS = toString buildJobs;
       # Compiled in (`/hello`, the guard's identity check); a release uses
       # `git rev-parse --short HEAD`
       BACKPLANE_COMMIT = builtins.substring 0 10 rev;
