@@ -1,4 +1,4 @@
-# Backplane's hub inside glanch-ng's agent microVM (agent-sandbox-kit's
+# Backplane's hub inside the agent microVM (agent-sandbox-kit's
 # mkAgentMicroVM), with its web UI forwarded to the host's loopback.
 #
 #   host browser ── http://127.0.0.1:<port> ── slirp hostfwd ──┐

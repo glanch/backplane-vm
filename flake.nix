@@ -1,6 +1,6 @@
 # Backplane (https://github.com/BackplaneWorks/Backplane) isolated in a
 # microVM: the hub and every agent it starts run inside a NixOS guest built
-# on glanch-ng's agent-sandbox-kit; the host only opens the hub's web UI.
+# on agent-sandbox-kit; the host only opens the hub's web UI.
 #
 #   cd ~/hardware            # the workspace: projects + hub state
 #   nix run ~/…/backplane-vm # boots the VM, prints a pairing link, opens a shell
@@ -12,13 +12,10 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
-    # glanch-ng's kit (mkAgentMicroVM). A relative `path:../…` would leave
-    # this repo's source tree, so it is the local checkout by absolute path.
-    # Once glanch-ng is pushed, prefer:
-    #   "github:glanch/glanch-ng?dir=nix/agent-sandbox-kit"
-    # Or override per call:
-    #   nix run . --override-input agent-sandbox-kit path:../nix/agent-sandbox-kit
-    agent-sandbox-kit.url = "path:/home/christopher/Projects/deployments/glanch-ng/nix/agent-sandbox-kit";
+    # The agent sandbox kit (mkAgentMicroVM), its own repository. Working on
+    # the kit locally without pushing:
+    #   nix run . --override-input agent-sandbox-kit git+file:///path/to/agent-sandbox-kit
+    agent-sandbox-kit.url = "git+ssh://git@github.com/glanch/agent-sandbox-kit";
     agent-sandbox-kit.inputs.nixpkgs.follows = "nixpkgs";
 
     # Rust builds split into a cached dependencies derivation and the crate

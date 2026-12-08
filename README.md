@@ -1,7 +1,7 @@
 # backplane-vm
 
 Runs [Backplane](https://github.com/BackplaneWorks/Backplane) inside an
-ephemeral NixOS microVM built with glanch-ng's `agent-sandbox-kit`
+ephemeral NixOS microVM built with `agent-sandbox-kit`
 (`mkAgentMicroVM`): the hub, every agent it starts, the desktop client and
 KiCad. The client's windows appear on the host's Wayland desktop through
 waypipe over the VM's ssh connection.
