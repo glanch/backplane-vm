@@ -15576,5 +15576,26 @@
 		(net "SER")
 		(uuid "b5211442-d679-48fa-b073-a06956ea71bd")
 	)
+	(zone
+		(net "GND")
+		(layer "B.Cu")
+		(uuid "9b0518b3-cfce-4684-a125-34398673c1a6")
+		(name "GND_B")
+		(hatch edge 0)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0)
+		(fill
+			(thermal_gap 0)
+			(thermal_bridge_width 0)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 30.5 20.5) (xy 145.5 20.5) (xy 145.5 117.5) (xy 30.5 117.5)
+			)
+		)
+	)
 	(embedded_fonts no)
 )
