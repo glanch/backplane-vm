@@ -10571,14 +10571,14 @@
 		(layer "F.Cu")
 		(uuid "b4d03a63-68da-4859-adee-1da94751f19e")
 		(transform
-			(translate 7.108 81.5)
-			(rotate 180)
+			(translate 7.1 81.5)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=5*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 5mm width 2.5mm Capacitor")
 		(property "Reference" "C5"
-			(at -0.392 55 180)
+			(at 55 0.4 90)
 			(layer "F.SilkS")
 			(uuid "710ebf42-eb90-4d19-badb-ffde9ce9c3f5")
 			(effects
@@ -10589,7 +10589,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at -0.392 50 180)
+			(at 50 0.4 90)
 			(layer "F.Fab")
 			(uuid "9bbb93e0-89a7-416a-b671-fbd6d955cdb9")
 			(effects
@@ -10600,7 +10600,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 2.108 52.5 180)
+			(at 52.5 -2.1 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "647b54ab-f160-4612-9cdb-1d558365fb4b")
@@ -10611,7 +10611,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 2.108 52.5 180)
+			(at 52.5 -2.1 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1fbef389-91ac-4263-8374-f219ecd59ee2")
@@ -10622,10 +10622,10 @@
 			)
 		)
 		(property "KiLib_Generator" "capacitor/THT/other"
-			(at 0 0 180)
+			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "4f0fce78-0e37-4953-b051-1dd3ea3f4c1b")
+			(uuid "e57483a1-f9f7-4107-a64f-bc9bbf434ebf")
 			(effects
 				(font
 					(size 1 1)
@@ -10721,7 +10721,7 @@
 			(uuid "0d28bb90-d39c-40f4-b593-14f2d67b2079")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 2.5 0 180)
+			(at 2.5 0 90)
 			(layer "F.Fab")
 			(uuid "ec2f1df1-ebfe-44a4-b6dc-1007a5d0fe8e")
 			(effects
@@ -10732,7 +10732,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0 180)
+			(at 0 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -10741,7 +10741,7 @@
 			(uuid "c563606d-4c53-4e4b-9add-642963a09cb9")
 		)
 		(pad "2" thru_hole circle
-			(at 5 0 180)
+			(at 5 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -10766,14 +10766,14 @@
 		(layer "F.Cu")
 		(uuid "bae4a9f5-04fb-4cf7-bd94-5a0ad72ddf5f")
 		(transform
-			(translate 7.108 56.1)
-			(rotate 180)
+			(translate 7.1 56.1)
+			(rotate 90)
 			(scale 1 1)
 		)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=5*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 5mm width 2.5mm Capacitor")
 		(property "Reference" "C3"
-			(at -0.392 41.6 180)
+			(at 41.6 0.4 90)
 			(layer "F.SilkS")
 			(uuid "84e99e04-0f3e-440a-9c93-89ba0ecafd4e")
 			(effects
@@ -10784,7 +10784,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at -0.392 36.6 180)
+			(at 36.6 0.4 90)
 			(layer "F.Fab")
 			(uuid "ec82ac15-a356-4696-a9f6-0e4625bee038")
 			(effects
@@ -10795,7 +10795,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 2.108 39.1 180)
+			(at 39.1 -2.1 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b51c0281-a426-4952-91e8-94a48cefe9d8")
@@ -10806,7 +10806,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 2.108 39.1 180)
+			(at 39.1 -2.1 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "9cbc431f-cce5-42de-9b53-5aa27c25f39a")
@@ -10817,10 +10817,10 @@
 			)
 		)
 		(property "KiLib_Generator" "capacitor/THT/other"
-			(at 0 0 180)
+			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "24d59082-7449-4a32-a5c6-df6b0b6f89a1")
+			(uuid "5d6ab782-ada3-4401-b373-4479cee9b533")
 			(effects
 				(font
 					(size 1 1)
@@ -10916,7 +10916,7 @@
 			(uuid "dfdc92eb-883c-4df5-8a91-4be3be95ee66")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 2.5 0 180)
+			(at 2.5 0 90)
 			(layer "F.Fab")
 			(uuid "906f8f2a-bf3c-4925-9fbc-1b976838d492")
 			(effects
@@ -10927,7 +10927,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0 180)
+			(at 0 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -10936,7 +10936,7 @@
 			(uuid "9e83e5a9-1b86-4d83-9d30-99a38b4ed0d6")
 		)
 		(pad "2" thru_hole circle
-			(at 5 0 180)
+			(at 5 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
