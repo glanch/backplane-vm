@@ -56,6 +56,17 @@
           backplaneSrc = backplane-src;
           backplaneRev = backplane-src.rev;
 
+          # Host has 32 threads / 64 GiB; guest RAM stays allocated on the host.
+          # The client renders on the CPU (lavapipe), which uses every vCPU.
+          vcpu = 16;
+          mem = 16384; # MiB
+
+          # Host GPU (experimental): built in, used per run with
+          # BACKPLANE_VM_GPU=1. gpu = false removes it; gpuDefault = true
+          # turns it on unless BACKPLANE_VM_GPU=0.
+          # gpu = false;
+          # gpuDefault = true;
+
           # Git identity for the commits the hub makes at the end of turns
           # env = {
           #   GIT_AUTHOR_NAME = "…";

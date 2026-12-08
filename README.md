@@ -36,6 +36,12 @@ path inside the VM.
 | `backplane-vm mount [--rw] [--path P] [DIR]` | read-only unless `--rw`; Ctrl-C unmounts. **VM running:** its file system via sshfs as `agent` (`P`, default `/`; hub state under `var/lib/backplane`; default DIR `$XDG_RUNTIME_DIR/backplane-vm-vm`). **No VM:** the hub image via fuse2fs, under the VM's lock (default DIR `$XDG_RUNTIME_DIR/backplane-vm-hub`) |
 | `BACKPLANE_VM_PORT=N` | host port for the web UI (default 3800, else a free one) |
 | `BACKPLANE_VM_GUI=0` | don't open the desktop client on start |
+| `BACKPLANE_VM_WAYPIPE_ARGS="…"` | extra options for the client's `waypipe` (e.g. `--compress none`, `--video=sw`), for tuning a stuttering display |
+| `BACKPLANE_VM_GUI_SIZE=WxH` | window size of the desktop client in logical px (default 1400x900); fewer pixels to draw on the CPU, e.g. `1600x1000` |
+| `BACKPLANE_VM_GPU=1` | host GPU for the guest (experimental, see "Host GPU"); `0` turns it off (the default unless `gpuDefault = true`) |
+| `BACKPLANE_VM_WAYPIPE_DMABUF=1` | waypipe without `--no-gpu` (GPU buffers/dmabuf), so Xwayland in the VM can offer DRI3 to the Venus driver; experimental |
+| `BACKPLANE_VM_GPU_NODE=/dev/dri/renderD128` | which host GPU the VM uses (default: the first render node) |
+| `BACKPLANE_VM_VULKAN=lvp` | in the VM, force the CPU Vulkan driver even when a GPU is there |
 | `BACKPLANE_VM_AUDIO=0` | no sound card (and so no microphone) in the VM for this run |
 | `<workspace>/.backplane-vm/gui.log` | log of the client started with the VM (host) |
 | `journalctl -u backplane-hub` | hub log (in the VM) |
@@ -59,6 +65,23 @@ your compositor. They can open windows, which could mimic host dialogs, and they
 get the clipboard when one of their windows is focused. waypipe on the host
 parses what the VM sends. Without the GUI (`BACKPLANE_VM_GUI=0`, or
 `graphics = false`), none of that applies.
+
+## Host GPU
+
+**Experimental and untested.** `BACKPLANE_VM_GPU=1 nix run …` adds qemu's
+`virtio-gpu-gl` with Venus (`-display egl-headless`, no host window) when the
+host has `/dev/dri/renderD*`. The guest's Vulkan calls then run on the host's
+GPU instead of lavapipe, and `with-x11` picks Mesa's Venus driver as soon as
+the VM has a render node (it prints which one on start). Frames still travel
+through waypipe. Needs a qemu with virglrenderer (nixpkgs' `qemu_kvm` has it)
+and, on a non-NixOS host, a way for qemu to find the GPU drivers (nixGL).
+Switch it off for good with `gpu = false;` in `flake.nix`, make it the
+default with `gpuDefault = true;`, and size the host memory window with
+`gpuHostMem` (default `2G`).
+
+**Security cost.** The guest, agents included, can send Vulkan calls to the
+host's graphics driver and virglrenderer. That is more attack surface than
+the CPU renderer, which gives the guest nothing of the host's.
 
 ## Dictation
 

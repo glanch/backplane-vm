@@ -97,6 +97,18 @@
   # sherpa-onnx, ~0.5 GB download, ~0.7 GB RAM while loaded) runs in the
   # VM. Per run: BACKPLANE_VM_AUDIO=0, or no PipeWire on the host: no card.
   voice ? true,
+  # Host GPU for the guest (EXPERIMENTAL, untested): qemu's virtio-gpu-gl
+  # with Venus, which forwards the guest's Vulkan calls to the host GPU, so
+  # the client stops rendering on the CPU (lavapipe). Built in by default, but
+  # only used per run with BACKPLANE_VM_GPU=1 (default: `gpuDefault`), and only
+  # when the host has a render node (/dev/dri/renderD*). Needs a qemu with
+  # virglrenderer (nixpkgs' qemu_kvm) and Mesa's Venus driver in the guest.
+  # Security cost: the guest, agents included, can send Vulkan calls to the
+  # host's graphics driver. Frames still travel through waypipe.
+  gpu ? true,
+  gpuDefault ? false,
+  # Size of the virtio-gpu host memory window (venus needs more than 256M)
+  gpuHostMem ? "2G",
   # Extra NixOS modules for the guest
   extraModules ? [ ],
 }:
@@ -152,10 +164,19 @@ let
             echo "with-x11: no WAYLAND_DISPLAY; start GUI programs from the host: ${name} gui [command]" >&2
             exit 1
           fi
-          # Vulkan on the CPU (no GPU in the VM)
-          for f in /run/opengl-driver/share/vulkan/icd.d/lvp_icd.*.json; do
-            export VK_DRIVER_FILES="$f"
+          # Vulkan: Venus (the host's GPU through virtio-gpu) when the VM has a
+          # render node, else lavapipe on the CPU. BACKPLANE_VM_VULKAN=lvp
+          # forces the CPU.
+          icd=lvp
+          if [ "''${BACKPLANE_VM_VULKAN:-}" != lvp ]; then
+            for r in /dev/dri/renderD*; do
+              if [ -e "$r" ]; then icd=virtio; fi
+            done
+          fi
+          for f in /run/opengl-driver/share/vulkan/icd.d/"$icd"_icd.*.json; do
+            if [ -e "$f" ]; then export VK_DRIVER_FILES="$f"; fi
           done
+          echo "with-x11: Vulkan driver: ''${VK_DRIVER_FILES:-default}" >&2
           n=0
           while [ -e "/tmp/.X11-unix/X$n" ] || [ -e "/tmp/.X$n-lock" ]; do
             n=$((n + 1))
@@ -215,7 +236,30 @@ let
           which
           jq
           python3
+          # The hub's own scripts (the service's PATH replaces the system's):
+          # perl and tar in the thread-worktree carry (commands/worktree.rs),
+          # ps/kill/lsof for processes and KiCad locks, openssl for push tokens,
+          # archives for tool installs, git-lfs for LFS projects, node for
+          # npx-started MCP servers, ncurses for tput in terminals
+          perl
+          gnutar
+          gzip
+          xz
+          zstd
+          unzip
+          procps
+          lsof
+          openssl
+          git-lfs
+          nodejs
+          ncurses
+          # Board/schematic previews rasterize SVG (vrender.rs: rsvg-convert,
+          # built on Cairo) and PDFs are drawn with pdftoppm (files/scripts/pdf.sh)
+          librsvg
+          poppler-utils
         ])
+        # Dictation converts recordings to 16 kHz PCM with ffmpeg
+        ++ lib.optional voice pkgs.ffmpeg
         ++ lib.optional (kicadPkg != null) kicadPkg
         ++ lib.optional (freecadPkg != null) freecadPkg
         ++ lib.optional (solidcraftPkg != null) solidcraftPkg
@@ -328,6 +372,25 @@ let
           echo "-device virtio-serial-pci,id=dbgserial" \
             "-chardev socket,id=dbgcon,path=debug.sock,server=on,wait=off" \
             "-device virtconsole,bus=dbgserial.0,chardev=dbgcon"
+          ${lib.optionalString gpu ''
+            # Host GPU (see `gpu` above): needs a render node on the host.
+            # egl-headless draws on it without a host window; the guest's
+            # frames reach the desktop through waypipe, as without a GPU.
+            if [ "''${BACKPLANE_VM_GPU:-${if gpuDefault then "1" else "0"}}" != 0 ]; then
+              # BACKPLANE_VM_GPU_NODE=/dev/dri/renderD129: which GPU (default:
+              # qemu takes the first render node)
+              node=''${BACKPLANE_VM_GPU_NODE:-}
+              if [ -n "$node" ] && [ ! -e "$node" ]; then
+                echo "${name}: BACKPLANE_VM_GPU_NODE=$node does not exist; using the CPU" >&2
+              elif [ -n "$node" ] || compgen -G "/dev/dri/renderD*" >/dev/null; then
+                echo "${name}: GPU on ''${node:-the first render node}" >&2
+                echo "-display egl-headless''${node:+,rendernode=$node}" \
+                  "-device virtio-gpu-gl,blob=true,venus=on,hostmem=${gpuHostMem}"
+              else
+                echo "${name}: BACKPLANE_VM_GPU set but no /dev/dri/renderD* on the host; using the CPU" >&2
+              fi
+            fi
+          ''}
           ${lib.optionalString voice ''
             # Sound card for dictation: the guest's capture is the host's
             # default PipeWire source (shows up there as a qemu stream while
@@ -360,7 +423,7 @@ let
       # Dictation: plain ALSA on the virtio sound card (no PipeWire in the
       # guest). The helper records with `arecord -f S16_LE -r 16000 -c 1` on
       # the default device; `plug` converts from the card's own formats.
-      boot.kernelModules = lib.optional voice "virtio_snd";
+      boot.kernelModules = lib.optional voice "virtio_snd" ++ lib.optional gpu "virtio_gpu";
       environment.etc."asound.conf" = lib.mkIf voice {
         text = ''
           pcm.!default { type plug; slave.pcm "hw:0" }
@@ -368,10 +431,25 @@ let
         '';
       };
       # /dev/snd/*: the hub (and so its voice helper) runs as agent
-      users.users.agent.extraGroups = lib.optional voice "audio";
+      users.users.agent.extraGroups =
+        lib.optional voice "audio"
+        # render node of the host's GPU (see `gpu`)
+        ++ lib.optionals gpu [
+          "render"
+          "video"
+        ];
 
-      # Mesa (lavapipe: Vulkan on the CPU) for the desktop client
+      # Mesa (lavapipe: Vulkan on the CPU, Venus: on the host's GPU) for the
+      # desktop client
       hardware.graphics.enable = graphics;
+
+      # Host GPU: the kit's base module blacklists drm unless
+      # microvm.graphics.enable (which would add its own display and USB
+      # devices), so load it here; render node access for the agent user
+      boot.blacklistedKernelModules = lib.mkIf gpu (lib.mkForce [
+        "rfkill"
+        "intel_pstate"
+      ]);
 
       # For prebuilt programs the hub may download itself, e.g. Settings ->
       # CAD -> Install KiCad (Backplane's KiCad fork); untested
@@ -537,10 +615,28 @@ let
         else
           set -- with-x11 "$@"
         fi
+        # BACKPLANE_VM_GUI_SIZE=WxH: the client's window size in logical px
+        # (the client's own default is 1400x900). The VM's ssh does not pass
+        # the host's environment, so it is set in front of the command.
+        if [ -n "''${BACKPLANE_VM_GUI_SIZE:-}" ]; then
+          set -- env "BACKPLANE_GPUI_SIZE=$BACKPLANE_VM_GUI_SIZE" "$@"
+        fi
+        # BACKPLANE_VM_VULKAN=lvp: with-x11 uses the CPU driver (see there)
+        if [ -n "''${BACKPLANE_VM_VULKAN:-}" ]; then
+          set -- env "BACKPLANE_VM_VULKAN=$BACKPLANE_VM_VULKAN" "$@"
+        fi
         for arg in "$@"; do
           cmd+=" $(printf '%q' "$arg")"
         done
-        exec waypipe --no-gpu ssh -i "$d/ssh_key" -p "$(cat "$d/port")" \
+        # BACKPLANE_VM_WAYPIPE_ARGS: extra waypipe options to try (e.g.
+        # "--compress none", "--video=sw"), word-split on purpose
+        # BACKPLANE_VM_WAYPIPE_DMABUF=1: let waypipe pass GPU buffers (dmabuf)
+        # instead of --no-gpu, so Xwayland in the VM gets glamor/DRI3, which
+        # Vulkan needs to present on X11 (needs the host GPU, see `gpu`)
+        nogpu=--no-gpu
+        if [ "''${BACKPLANE_VM_WAYPIPE_DMABUF:-0}" != 0 ]; then nogpu=; fi
+        # shellcheck disable=SC2086
+        exec waypipe $nogpu ''${BACKPLANE_VM_WAYPIPE_ARGS:-} ssh -i "$d/ssh_key" -p "$(cat "$d/port")" \
           -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
           -o LogLevel=ERROR -o IdentitiesOnly=yes \
           agent@127.0.0.1 "$cmd"
