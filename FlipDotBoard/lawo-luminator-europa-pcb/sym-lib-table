@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Lawo 28x16 with LED Matrix Components-rescue")(type "KiCad")(uri "/home/christopher/Projects/flipdot/Lawo-28x16-Flip-Dot-Matrix-with-LED/Schematic/Lawo 28x16 with LED Matrix Components-rescue.kicad_sym")(options "")(descr ""))
+  (lib (name "flippie-eagle-import")(type "KiCad")(uri "${KIPRJMOD}/flippie-eagle-import.kicad_sym")(options "")(descr ""))
+)

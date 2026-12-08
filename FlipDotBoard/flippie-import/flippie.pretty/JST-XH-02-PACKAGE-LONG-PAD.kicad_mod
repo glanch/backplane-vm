@@ -1,0 +1,161 @@
+(footprint "JST-XH-02-PACKAGE-LONG-PAD"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "JST XH Connector Long Pads (Package)\n\nWire to board connector.  Pitch: 2,54 mm, (0.100\")\n\nNumber of pins: 2  Created by Rembrandt Electronics\n\nwww.rembrandtelectronics.com")
+	(property "Reference" "REF**"
+		(at -4.255 2.04 90)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "f6f3e1c5-ee54-4617-a011-d892c56b5f0d")
+		(effects
+			(font
+				(size 0.9144 0.9144)
+				(thickness 0.1016)
+			)
+			(justify left bottom)
+		)
+	)
+	(property "Value" "JST-XH-02-PACKAGE-LONG-PAD"
+		(at -3.3025 -3.8925 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "834c5a00-d966-4b87-b06a-b609f83a891e")
+		(effects
+			(font
+				(size 0.9144 0.9144)
+				(thickness 0.1016)
+			)
+			(justify left bottom)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0b4476b5-293c-410d-a5a3-5c10eb6fc41e")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cd0ceefa-698a-4930-a134-0cedd853b6ef")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -3.7 -3.3925)
+		(end -3.7 2.3575)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "91397f39-bca6-4742-b450-8878afb32758")
+	)
+	(fp_line
+		(start -3.7 2.3575)
+		(end 3.7 2.3575)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f26e01d1-9db2-48aa-b0e0-16eba9371f15")
+	)
+	(fp_line
+		(start -1.3 1.8)
+		(end 1.3 1.8)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "84fdcba3-7de7-4da1-a343-0687113aafb0")
+	)
+	(fp_line
+		(start -1.3 2.3)
+		(end -1.3 1.8)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "93c74f90-e7a7-411c-bb8e-76f3282bae76")
+	)
+	(fp_line
+		(start 1.3 2.3)
+		(end 1.3 1.8)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f8b22c84-9030-4588-bad2-724cf190fdd3")
+	)
+	(fp_line
+		(start 3.7 -3.3925)
+		(end -3.7 -3.3925)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c7181f55-2bea-49c8-b705-e5bd58e5d6e6")
+	)
+	(fp_line
+		(start 3.7 2.3575)
+		(end 3.7 -3.3925)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ac39dea2-0e7d-48d9-bc8a-c5e03b57189f")
+	)
+	(fp_text user "1"
+		(at -2.8675 1.4875 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "dba973a2-1e8a-4698-ab35-3cf1fbe5400d")
+		(effects
+			(font
+				(size 0.9144 0.9144)
+				(thickness 0.1016)
+			)
+			(justify left bottom)
+		)
+	)
+	(pad "1" thru_hole oval
+		(at -1.27 0 90)
+		(size 3.048 1.524)
+		(drill 1.016)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.1016)
+		(thermal_bridge_angle 0)
+		(uuid "ca3222f2-3d29-4fe3-9d89-c4c1f65fdafc")
+	)
+	(pad "2" thru_hole oval
+		(at 1.27 0 90)
+		(size 3.048 1.524)
+		(drill 1.016)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.1016)
+		(thermal_bridge_angle 0)
+		(uuid "95a273ea-7030-4f75-8add-9e131a04e7f5")
+	)
+	(embedded_fonts no)
+)

@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "flippie")(type "KiCad")(uri "$(KIPRJMOD)/flippie.pretty")(options "")(descr ""))
+)

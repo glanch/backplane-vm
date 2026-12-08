@@ -1,0 +1,16 @@
+(version 1)
+(rule "class 0:0"
+  (condition "A.NetClass == 'default' && B.NetClass == 'Default'")
+  (constraint clearance (min 0.1524mm)))
+
+(rule "class 1:1"
+  (condition "A.NetClass == '24V' && B.NetClass == '24V'")
+  (constraint clearance (min 0.1524mm)))
+
+(rule "class 2:2"
+  (condition "A.NetClass == '5V' && B.NetClass == '5V'")
+  (constraint clearance (min 0.1524mm)))
+
+(rule "class 3:3"
+  (condition "A.NetClass == '3V3' && B.NetClass == '3V3'")
+  (constraint clearance (min 0.1524mm)))
