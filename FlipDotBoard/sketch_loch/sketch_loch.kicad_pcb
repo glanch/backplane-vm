@@ -1232,14 +1232,14 @@
 		(layer "F.Cu")
 		(uuid "1b346214-cc2c-4029-b3b0-5e5529a1c5fd")
 		(transform
-			(translate 38 12.4)
+			(translate 55.0515 33.8504)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=5*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 5mm width 2.5mm Capacitor")
 		(property "Reference" "C9"
-			(at 10.5 -9.9 0)
+			(at -6.5515 -31.3504 0)
 			(layer "F.SilkS")
 			(uuid "96b65511-93e6-4f26-b4fa-eb05bb7f3bff")
 			(effects
@@ -1250,7 +1250,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 10.5 -4.9 0)
+			(at -6.5515 -26.3504 0)
 			(layer "F.Fab")
 			(uuid "55309e36-7499-44ec-a7b6-b3ab9f6e177a")
 			(effects
@@ -1261,7 +1261,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 8 -7.4 0)
+			(at -9.0515 -28.8504 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "eeec96ae-3aa4-4f16-a240-f9274d0adfe7")
@@ -1272,7 +1272,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 8 -7.4 0)
+			(at -9.0515 -28.8504 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "fe33d9a2-994e-4185-a4a0-ba579a324b67")
@@ -1286,7 +1286,7 @@
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "59c4e51b-279d-4d06-b38a-2517a5096803")
+			(uuid "a548fa0b-58fd-4c94-9b34-d1f83cc7b622")
 			(effects
 				(font
 					(size 1 1)
@@ -7158,14 +7158,14 @@
 		(layer "F.Cu")
 		(uuid "6b9b087d-a2fe-4154-98d7-9a4fd05d7d07")
 		(transform
-			(translate 19 12.4)
-			(rotate 0)
+			(translate 52.22 12.418)
+			(rotate 180)
 			(scale 1 1)
 		)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=5*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 5mm width 2.5mm Capacitor")
 		(property "Reference" "C1"
-			(at -11.5 -9.9 0)
+			(at 44.72 9.918 180)
 			(layer "F.SilkS")
 			(uuid "a6c13c99-28e2-455c-a9e5-a617791ca3be")
 			(effects
@@ -7176,7 +7176,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at -11.5 -4.9 0)
+			(at 44.72 4.918 180)
 			(layer "F.Fab")
 			(uuid "7906af69-bb11-4acb-959f-22dbef84322f")
 			(effects
@@ -7187,7 +7187,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -14 -7.4 0)
+			(at 47.22 7.418 180)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1da7a1aa-aa33-40df-84a0-97fccb1863aa")
@@ -7198,7 +7198,7 @@
 			)
 		)
 		(property "Description" ""
-			(at -14 -7.4 0)
+			(at 47.22 7.418 180)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "29ced5f3-73f7-4336-86b3-b05245eb50cd")
@@ -7209,10 +7209,10 @@
 			)
 		)
 		(property "KiLib_Generator" "capacitor/THT/other"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "47ff7cab-4054-426a-9a34-8f31e5caab1d")
+			(uuid "7e6c51fd-88bc-4eff-88c2-829705e01201")
 			(effects
 				(font
 					(size 1 1)
@@ -7308,7 +7308,7 @@
 			(uuid "e5395cd2-2bf3-4f3f-9590-ebd2e092fec8")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 2.5 0 0)
+			(at 2.5 0 180)
 			(layer "F.Fab")
 			(uuid "be2f7de8-ef5c-4f5a-bb05-6f3e6f02afea")
 			(effects
@@ -7319,7 +7319,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 180)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -7328,7 +7328,7 @@
 			(uuid "c7b3d410-bb0d-42da-8dc8-3e487d308293")
 		)
 		(pad "2" thru_hole circle
-			(at 5 0)
+			(at 5 0 180)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -8151,14 +8151,14 @@
 		(layer "F.Cu")
 		(uuid "8b6494dc-4002-4cc2-bbb3-4918e0c44ff3")
 		(transform
-			(translate 54.792 12.728)
+			(translate 66.62 12.408)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=5*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 5mm width 2.5mm Capacitor")
 		(property "Reference" "C7"
-			(at -47.292 25.772 0)
+			(at -59.12 26.092 0)
 			(layer "F.SilkS")
 			(uuid "3ab6d383-784d-4097-b671-2fdde64a6bc1")
 			(effects
@@ -8169,7 +8169,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at -47.292 30.772 0)
+			(at -59.12 31.092 0)
 			(layer "F.Fab")
 			(uuid "56224365-77e4-43b9-8b59-4ca83f36b15f")
 			(effects
@@ -8180,7 +8180,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -49.792 28.272 0)
+			(at -61.62 28.592 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "74dc27ab-276f-4b66-83be-d2e9ce6997e8")
@@ -8191,7 +8191,7 @@
 			)
 		)
 		(property "Description" ""
-			(at -49.792 28.272 0)
+			(at -61.62 28.592 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f6988ace-f7ee-46ab-b34f-06ef8c3beb67")
@@ -8205,7 +8205,7 @@
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "71082a92-5acf-4816-abc3-7edaa8c1ee4c")
+			(uuid "d8c9ebd2-1691-4ac8-885d-e75fa6c5e1ea")
 			(effects
 				(font
 					(size 1 1)
