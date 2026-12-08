@@ -34,6 +34,10 @@
   backplaneSrc,
   backplaneVersion,
   backplaneRev,
+  # Max parallel rustc jobs when building the hub and the desktop client
+  # (not their dependencies, which are not limited). Each job can take
+  # ~4 GiB; 4 fits a 16 GiB host, raise it on a bigger one.
+  buildJobs ? 4,
   name ? "backplane-vm",
   # Must equal the host uid that launches the VM (9p permissions)
   uid ? 1000,
@@ -135,8 +139,8 @@ let
       };
     in
     {
-      backplane = pkgs.callPackage ./pkgs/backplane args;
-      backplane-gpui = pkgs.callPackage ./pkgs/backplane/gpui.nix args;
+      backplane = pkgs.callPackage ./pkgs/backplane (args // { inherit buildJobs; });
+      backplane-gpui = pkgs.callPackage ./pkgs/backplane/gpui.nix (args // { inherit buildJobs; });
       backplane-voice = pkgs.callPackage ./pkgs/backplane/voice.nix args;
     };
 

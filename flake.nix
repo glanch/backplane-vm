@@ -61,6 +61,10 @@
           vcpu = 16;
           mem = 16384; # MiB
 
+          # Parallel rustc jobs for the hub and client crates (default 4,
+          # sized for 16 GiB of RAM; ~4 GiB each):
+          buildJobs = 12;
+          
           # Host GPU (experimental): built in, used per run with
           # BACKPLANE_VM_GPU=1. gpu = false removes it; gpuDefault = true
           # turns it on unless BACKPLANE_VM_GPU=0.
