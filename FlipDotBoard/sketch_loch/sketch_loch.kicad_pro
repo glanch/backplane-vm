@@ -626,7 +626,7 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.3,
+        "clearance": 0.25,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -644,12 +644,23 @@
         "wire_width": 6
       },
       {
-        "clearance": 0.3,
+        "clearance": 0.25,
+        "name": "Drive",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.8,
+        "tuning_profile": "",
+        "via_diameter": 1.4,
+        "via_drill": 0.8
+      },
+      {
+        "clearance": 0.25,
         "name": "Power",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 1.0,
+        "track_width": 0.5,
         "tuning_profile": "",
         "via_diameter": 1.2,
         "via_drill": 0.6
@@ -668,7 +679,7 @@
         "pattern": "VCC"
       },
       {
-        "netclass": "Power",
+        "netclass": "Drive",
         "pattern": "VSS"
       }
     ]
