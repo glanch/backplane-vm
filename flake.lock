@@ -30,14 +30,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1796674375,
-        "narHash": "sha256-IA6Amm9QBDVISnZucFx6PTMlvUArjPYCu+TUiiJwUNE=",
-        "path": "/home/christopher/Projects/deployments/glanch-ng/nix/agent-sandbox-kit",
-        "type": "path"
+        "lastModified": 1796728633,
+        "narHash": "sha256-QRV02pk27t4Y+zJf3M2uT02xPjNpfC3i4lXudqsDl3Q=",
+        "ref": "refs/heads/main",
+        "rev": "6e8c6f4246149de54875342b6aa2461d7dcd0fa6",
+        "revCount": 6,
+        "type": "git",
+        "url": "ssh://git@github.com/glanch/agent-sandbox-kit"
       },
       "original": {
-        "path": "/home/christopher/Projects/deployments/glanch-ng/nix/agent-sandbox-kit",
-        "type": "path"
+        "type": "git",
+        "url": "ssh://git@github.com/glanch/agent-sandbox-kit"
       }
     },
     "backplane-src": {
