@@ -12385,14 +12385,6 @@
 		(uuid "c05c98a8-d804-40d7-afa5-ac9583d5eb1f")
 	)
 	(segment
-		(start 86.689585 78.010415)
-		(end 86.920366 77.779634)
-		(width 0.5)
-		(layer "F.Cu")
-		(net "VSS")
-		(uuid "d1d94e6d-afe0-4be0-8b20-ac264574fb2f")
-	)
-	(segment
 		(start 143.5 34)
 		(end 143.5 110)
 		(width 1)
