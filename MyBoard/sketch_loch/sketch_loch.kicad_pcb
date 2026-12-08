@@ -3143,14 +3143,14 @@
 		(layer "F.Cu")
 		(uuid "76f51362-9dff-4a40-87af-50bb830a265c")
 		(transform
-			(translate 121 28)
+			(translate 72 30)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "CP, Radial series, Radial, pin pitch=3.50mm, diameter=8mm, height=12mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 3.50mm diameter 8mm height 12mm Electrolytic Capacitor")
 		(property "Reference" "C8"
-			(at -19.25 -28.25 0)
+			(at 29.75 -30.25 0)
 			(layer "F.SilkS")
 			(uuid "80241cde-22dc-4f60-a0fb-e411d48377f7")
 			(effects
@@ -3161,7 +3161,7 @@
 			)
 		)
 		(property "Value" "100uF"
-			(at -19.25 -17.75 0)
+			(at 29.75 -19.75 0)
 			(layer "F.Fab")
 			(uuid "8d8d5d63-33c9-46b6-8bca-f561a529d16e")
 			(effects
@@ -3172,7 +3172,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -21 -23 0)
+			(at 28 -25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f0a4f97b-91b6-4b0f-aebc-1d46b061034e")
@@ -3183,7 +3183,7 @@
 			)
 		)
 		(property "Description" ""
-			(at -21 -23 0)
+			(at 28 -25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d8c34b93-95db-4612-b4ff-2fff55f2253d")
@@ -3197,7 +3197,7 @@
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "1804838d-70d8-4e70-a020-158fb3bd6e96")
+			(uuid "661c5709-1578-4fe8-bf1d-4f0b75707e66")
 			(effects
 				(font
 					(size 1 1)
@@ -6743,14 +6743,14 @@
 		(layer "F.Cu")
 		(uuid "ad27887d-a5b7-44ae-a7c3-5558425e8249")
 		(transform
-			(translate 130 28)
+			(translate 120 30)
 			(rotate 0)
 			(scale 1 1)
 		)
 		(descr "CP, Radial series, Radial, pin pitch=5.00mm, diameter=10mm, height=16mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 5.00mm diameter 10mm height 16mm Electrolytic Capacitor")
 		(property "Reference" "C9"
-			(at -12.5 -29.25 0)
+			(at -2.5 -31.25 0)
 			(layer "F.SilkS")
 			(uuid "fd10e65d-223e-4343-98ce-04c53f1fa227")
 			(effects
@@ -6761,7 +6761,7 @@
 			)
 		)
 		(property "Value" "470uF"
-			(at -12.5 -16.75 0)
+			(at -2.5 -18.75 0)
 			(layer "F.Fab")
 			(uuid "549ed95f-d6fc-4c3d-a2f3-b6883fd62cc2")
 			(effects
@@ -6772,7 +6772,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at -15 -23 0)
+			(at -5 -25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "509df081-b897-480f-9505-3bde2b6512d0")
@@ -6783,7 +6783,7 @@
 			)
 		)
 		(property "Description" ""
-			(at -15 -23 0)
+			(at -5 -25 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "4b6a5b3b-85df-4c3f-8ac7-95d23a6450f4")
@@ -6797,7 +6797,7 @@
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "2423638c-62d0-4ddb-a204-759f1df3ed48")
+			(uuid "9b40a531-1a2d-48e6-a156-03461b7d1f59")
 			(effects
 				(font
 					(size 1 1)
